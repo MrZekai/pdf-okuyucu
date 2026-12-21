@@ -21,7 +21,11 @@ jobs:
           set -euo pipefail
           test -s docs/index.html
           grep -Fq 'Offline PDF Reader' docs/privacy-policy.html
-          grep -Fq 'BANGI' docs/privacy-policy.html
+          grep -Fq 'com.aitolian.pdfokuyucu' docs/privacy-policy.html
+          if grep -Ei 'mailto:|[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}' docs/index.html docs/privacy-policy.html >/dev/null; then
+            echo 'HATA: Herkese açık sayfalardan e-posta bağlantılarını kaldırın.'
+            exit 1
+          fi
           grep -Fxq 'google.com, pub-1380972808968213, DIRECT, f08c47fec0942fa0' docs/app-ads.txt
           echo 'UYARI: Bu workflow yalnızca kaynakları doğrular; yayın yapmaz.'
           echo 'docs/README.md talimatıyla dosyaları public MrZekai/MrZekai.github.io deposunun köküne eşitleyin.'
